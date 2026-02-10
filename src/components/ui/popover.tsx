@@ -1,7 +1,11 @@
 "use client"
 
 import * as React from "react"
-import * as PopoverPrimitive from "@radix-ui/react-popover"
+import { Avatar, Popover as PopoverPrimitive } from "radix-ui"
+import { Button } from "@/components/ui/button"
+import { Plus } from "lucide-react"
+import {  AvatarImage, AvatarFallback } from "@radix-ui/react-avatar";
+
 
 import { cn } from "@/lib/utils"
 
@@ -45,4 +49,64 @@ function PopoverAnchor({
   return <PopoverPrimitive.Anchor data-slot="popover-anchor" {...props} />
 }
 
-export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor }
+function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="popover-header"
+      className={cn("flex flex-col gap-1 text-sm", className)}
+      {...props}
+    />
+  )
+}
+
+function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
+  return (
+    <div
+      data-slot="popover-title"
+      className={cn("font-medium", className)}
+      {...props}
+    />
+  )
+}
+
+function PopoverDescription({
+  className,
+  ...props
+}: React.ComponentProps<"p">) {
+  return (
+    <p
+      data-slot="popover-description"
+      className={cn("text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+export function PopoverDetails() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline" className="hover:bg-emerald-400 hover:text-black"> <Plus/> Detalhes</Button>
+      </PopoverTrigger>
+      <PopoverContent align="center" className="bg-zinc-800 border-zinc-700">
+        <PopoverHeader>
+          <PopoverTitle className="text-white">Custos do Carro</PopoverTitle>
+          <PopoverDescription className="text-white">
+            Lanternagem R$500
+                         
+          </PopoverDescription>
+        </PopoverHeader>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverAnchor,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverDescription,
+}

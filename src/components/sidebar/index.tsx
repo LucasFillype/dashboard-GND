@@ -15,7 +15,7 @@ export function Sidebar() {
   return (
     <div className="flex w-full flex-col bg-muted/40">
       <aside
-        className="fixed inset-y-0 left-0 z-10 hidden w-14 border-0 bg- shadow-lg sm:flex bg-zinc-800">
+        className="fixed inset-y-0 left-0 z-10 hidden w-14 hover:w-34 transition-all duration-300 overflow-hidden border-0 bg- shadow-lg sm:flex bg-zinc-800">
         <nav className="flex flex-col items-center gap-4 px-2 py-5">
           <div className="flex flex-row flex-wrap items-center gap-12 "></div>
           <Avatar className="rounded-lg ">
@@ -23,24 +23,23 @@ export function Sidebar() {
             <AvatarFallback>ER</AvatarFallback>
           </Avatar>
           <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Link href="/" className="flex h-9 w-9 shrink-0 items-center justify-center text-primary-foreground rounded-full transition-transform duration-300 hover:-translate-y-1">
+                    <ChartBar className="h-5 w-5 text-white" />
+                    <span className="sr-only"> DashBoard Avatar</span>
+                  </Link>
+                </TooltipTrigger>
+                <TooltipContent className="text-white" side="right">Painel </TooltipContent>
+              </Tooltip>             
             <Tooltip>
               <TooltipTrigger asChild>
-                <Link href="/" className="flex h-9 w-9 shrink-0 items-center justify-center text-primary-foreground rounded-full transition-transform duration-300 hover:-translate-y-1">
-                  <ChartBar className= "h-5 w-5 text-white" />
+                <Link href="/cars" className="flex h-9 w-9 shrink-0 items-center justify-center text-primary-foreground rounded-full transition-transform duration-300 hover:-translate-y-1">
+                  <Gamepad className="h-5 w-5 text-white" />
                   <span className="sr-only"> DashBoard Avatar</span>
                 </Link>
               </TooltipTrigger>
-              <TooltipContent className="text-white" side="right">Painel</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Link href="/games" className="flex h-9 w-9 shrink-0 items-center justify-center text-primary-foreground rounded-full transition-transform duration-300 hover:-translate-y-1">
-                   <Gamepad className= "h-5 w-5 text-white" />
-                  <span className="sr-only"> DashBoard Avatar</span>
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent className="text-white" side="right">Jogos</TooltipContent>
+              <TooltipContent className="text-white" side="right">Carros</TooltipContent>
             </Tooltip>
 
             <Tooltip>
@@ -64,7 +63,7 @@ export function Sidebar() {
             </Tooltip>
           </TooltipProvider>
         </nav>
-        
+
 
       </aside>
 

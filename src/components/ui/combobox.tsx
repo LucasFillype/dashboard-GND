@@ -50,7 +50,7 @@ function ComboboxBanco({ value, setValue }: { value: string, setValue: (val: str
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[150px] justify-between bg-emerald-400 text-black transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+          className="w-[150px] justify-between  text-white transition-transform duration-300 hover:shadow-md border-emerald-400 hover:bg-zinc-800"
         >
           {value
             ? frameworks.find((f) => f.value === value)?.label
@@ -98,11 +98,11 @@ export function CardBanco() {
   const bancoAtual = frameworks.find(f => f.value === selectedBanco)
 
   return (
-    <Card className="bg-zinc-900 border border-zinc-900 shadow-md rounded-2xl w-70 h-50">
+    <Card className="bg-zinc-900 border border-zinc-700 shadow-md rounded-2xl w-70 h-50 ">
       <CardHeader className="bg-zinc-900">
         <div className="flex items-center justify-center">
-          <CardTitle className="text-lg sm:text-xl text-emerald-400">
-            Valor No Banco
+          <CardTitle className="text-lg sm:text-xl text-white">
+            Valor Em Caixa
           </CardTitle>
           {bancoAtual && (
             <img
@@ -113,7 +113,8 @@ export function CardBanco() {
           )}
         </div>
         <CardContent className="text-base sm:text-lg font-bold text-white">
-          <input placeholder="Valor no Banco" className="w-[100px]"></input>
+          <input placeholder="R$" className="w-[100px] rounded-md border border-gray-300 px-2 py-1 text-white 
+             hover:bg-zinc-700  focus:outline-none focus:ring-2 focus:ring-green-300"></input>
         </CardContent>
         <ComboboxBanco value={selectedBanco} setValue={setSelectedBanco} />
       </CardHeader>
