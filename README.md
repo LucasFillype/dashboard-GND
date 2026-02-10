@@ -39,6 +39,7 @@ npm install tailwindcss @tailwindcss/postcss postcss
 ```bash
 npm install recharts
 ```
+- Json Package
 ```bash
 npm install json-server
 ```
