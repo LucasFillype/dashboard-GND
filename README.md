@@ -39,5 +39,8 @@ npm install tailwindcss @tailwindcss/postcss postcss
 ```bash
 npm install recharts
 ```
+```bash
+npm install json-server
+```
 
 ⚠️ Projeto em desenvolvimento: funcionalidades e componentes estão sendo implementados aos poucos.
