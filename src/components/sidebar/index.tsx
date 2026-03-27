@@ -1,8 +1,8 @@
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet"
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { Home, HomeIcon, LineChart, Package, PanelBottom, Settings2, ShoppingBag, Users, Table, User, User2, Table2, Volleyball, Notebook, ChartBar, Gamepad } from "lucide-react";
-import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, } from "../ui/tooltip";
+import { Home, HomeIcon, LineChart, Package, PanelBottom, Settings2, ShoppingBag, Users, Table, User, User2, Table2, Volleyball, Notebook, ChartBar, Gamepad, Car } from "lucide-react";
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent,  } from "../ui/tooltip";
 import {
   Avatar,
   AvatarFallback,
@@ -35,7 +35,7 @@ export function Sidebar() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Link href="/cars" className="flex h-9 w-9 shrink-0 items-center justify-center text-primary-foreground rounded-full transition-transform duration-300 hover:-translate-y-1">
-                  <Gamepad className="h-5 w-5 text-white" />
+                  <Car className="h-5 w-5 text-white" />
                   <span className="sr-only"> DashBoard Avatar</span>
                 </Link>
               </TooltipTrigger>

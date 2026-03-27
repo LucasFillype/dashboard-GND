@@ -14,18 +14,18 @@ import { ChartLegendContent } from "../ui/chart";
 export function ChartOverview() {
 
     const chartData = [
-        { day: "Segunda", jogos: 6, lucro: 130 },
-        { day: "Terça", jogos: 4, lucro: 120 },
-        { day: "Quarta", jogos: 5, lucro: 100 },
-        { day: "Quinta", jogos: 10, lucro: 80 },
-        { day: "Sexta", jogos: 7,lucro: 150 },
-        { day: "Sábado", jogos: 11, lucro: 250 },
-        { day: "Domingo", jogos: 12, lucro: 300 },
+        { month: "Janeiro", carros: 6, lucro: 12 },
+        { month: "Fevereiro", carros: 4, lucro: 8 },
+        { month: "Março", carros: 5, lucro: 10 },
+        { month: "Abril", carros: 10, lucro: 11 },
+        { month: "Maio", carros: 7,lucro: 13 },
+        { month: "Junho", carros: 11, lucro: 16 },
+        { month: "Julho", carros: 12, lucro: 20 },
     ]
 
     const chartConfig = {
-        jogos: {
-            label: "jogos",
+        carros: {
+            label: "vendas",
             color: "#FFA500",
         },
         lucro: {
@@ -50,7 +50,7 @@ export function ChartOverview() {
                 <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
                     <BarChart data={chartData}>
                         <XAxis
-                            dataKey="day"
+                            dataKey="month"
                             tickLine={false}
                             tickMargin={10}
                             axisLine={false}
@@ -59,7 +59,7 @@ export function ChartOverview() {
                         <ChartTooltip content={<ChartTooltipContent />} />
                         <ChartLegend content={<ChartLegendContent />} />
                         <Bar dataKey="lucro" fill="var(--color-lucro)" radius={4} />
-                        <Bar dataKey="jogos" fill="var(--color-jogos)" radius={4} />
+                        <Bar dataKey="carros" fill="var(--color-carros)" radius={4} />
                     </BarChart>
                 </ChartContainer>
             </CardContent>

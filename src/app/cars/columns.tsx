@@ -31,10 +31,11 @@ import { statusSuccess, Badge, badgeVariants, } from "@/components/ui/badge";
 
 export type Games = {
 
-  CPF: string;
-  Horário: string;
+  Data: string;
   Valor: number;
-  status:| "success" | "failed";
+  status:| "Vendido" | "Estoque";
+  Carro: string;
+  Lucro: number;
 };
 
 export const columns: ColumnDef<Games>[] = [
@@ -48,18 +49,14 @@ export const columns: ColumnDef<Games>[] = [
     ),
     cell: ({ row }) => (
       <div>
-        <Badge variant="outline" className="bg-emerald-400">Sucesso</Badge>
+        <Badge variant="outline" className="bg-emerald-400">{row.getValue("status")}</Badge>
       </div>
     ),
   },
 
   {
-    id: "CPF",
-    accessorKey: "CPF",
-  },
-  {
-    id: "Horário",
-    accessorKey: "Horário",
+    id: "Carro",
+    accessorKey: "Carro",
   },
 
 
@@ -76,6 +73,26 @@ export const columns: ColumnDef<Games>[] = [
 
       return <div className="font-medium">{formatted}</div>;
     },
+  },
+
+  {
+    id: "Lucro",
+    accessorKey: "Lucro",
+    header: () => <div>Lucro</div>,
+    cell: ({ row }) => {
+      const Stake = parseFloat(row.getValue("Lucro"));
+      const formatted = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(Stake);
+
+      return <div className="font-medium">{formatted}</div>;
+    },
+  },
+
+  {
+    id: "Data",
+    accessorKey: "Data",
   },
 
 ];

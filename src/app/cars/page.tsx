@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { columns, Games } from "./columns"
 import { GamesTable } from "./data-table"
@@ -32,39 +31,46 @@ import { useState } from "react";
 
 
 
+
+
 async function getData(): Promise<Games[]> {
   return [
     {
-      CPF: "12345678900",
+      Carro: "Kwid",
       Valor: 10000,
-      Horário: "15:00",
-      status: "success",
+      Lucro: 5000,
+      Data: "21/03",
+      status: "Vendido",
     },
 
     {
-      CPF: "12345678900",
+      Carro: "Sandero",
       Valor: 25000,
-      Horário: "10:00",
-      status: "success",
+      Lucro: 2300,
+      Data: "26/03",
+      status: "Estoque",
     },
 
-     {
-      CPF: "12345678900",
-      Valor: 25000,
-      Horário: "10:00",
-      status: "success",
+    {
+      Carro: "Polo",
+      Valor: 23000,
+      Lucro: 5000,
+      Data: "30/03",
+      status: "Estoque",
     },
- {
-      CPF: "12345678900",
-      Valor: 25000,
-      Horário: "10:00",
-      status: "success",
+    {
+      Carro: "Argo",
+      Valor: 33130,
+      Lucro: 8500,
+      Data: "06/04",
+      status: "Estoque",
     },
- {
-      CPF: "12345678900",
-      Valor: 25000,
-      Horário: "10:00",
-      status: "success",
+    {
+      Carro: "Kombi",
+      Valor: 44500,
+      Lucro: 4100,
+      Data: "07/04",
+      status: "Estoque",
     },
 
 
@@ -73,13 +79,13 @@ async function getData(): Promise<Games[]> {
 export default async function GamesPage() {
   const data = await getData()
 
+
   return (
     <main className="sm:ml-14 p-4 bg-gradient-to-br from-zinc-950 via-neutral-900  text-zinc-200 min-h-screen">
       <section className="grid grid-cols-4 gap-6 ">
         <CarsCard />
         <CarsCard />
         <CarsCard />
-
         <Card className="bg-zinc-900  border-zinc-900 shadow-md rounded-2xl transition-transform duration-300 ease-in-out hover:border-emerald-400 border-zinc-700">
           <CardHeader className="bg-zinc-900">
             <div className="flex items-center justify-between">
@@ -102,8 +108,8 @@ export default async function GamesPage() {
       </section>
 
       <section className="grid grid-cols-2 lg:grid-cols-2  mt-4 justify-items-center">
-            <GamesTable columns={columns} data={data}/> <ContextMenuAvatar />
-            
+        <GamesTable columns={columns} data={data} /> <ContextMenuAvatar />
+
       </section>
     </main>
   )
