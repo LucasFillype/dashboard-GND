@@ -25,8 +25,8 @@ O projeto foi desenvolvido utilizando Next.js no front-end e Node.js no back-end
 
 ### 🖼️ Imagens do Projeto:
 
-![Painel Principal](./public/fotos/dashboard-carros.png)
-![Área dos Carros](./public/fotos/Dashboard-jogos.png)
+![Painel Principal](./public/fotos/dashboard-principal.png)
+![Área dos Carros](./public/fotos/dashboard-carros.png)
 
 ## Instalações 🚀
 
