@@ -42,5 +42,9 @@ npm install lucide-react
 ```bash
 npm install recharts
 ```
+- Json Package
+```bash
+npm install json-server
+```
 
 ⚠️ Projeto em desenvolvimento: funcionalidades e componentes estão sendo implementados aos poucos.
